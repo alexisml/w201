@@ -86,7 +86,7 @@ power and time alignment.
   seat-cavity fit test: see [Mockup sizes](#mockup-sizes-for-a-fit-test).
 - **Amp + DSP:** budget about US$300–400; amp **stable at 2 Ω** (speakers are 3 Ω).
 - **Ruled out** (details in [options](audio-options.md)): Genius GDSP-15404A (4 Ω, Windows only, 2 RCA
-  inputs), Stetsom STX 2436 and Taramps PRO 2.4 BT (2 inputs), Kicker KEY200.4 (4 Ω minimum, would need
+  inputs), Stetsom STX 2436, Taramps PRO 2.4 BT, Expert X8 AIR and PX-2 R (2 inputs), Kicker KEY200.4 (4 Ω minimum, would need
   resistors), Alpine OPTIM6 combos (~$700), a new head unit (the wireless Android Auto dongle already
   covers what it would add).
 
@@ -94,8 +94,6 @@ power and time alignment.
 
 **Top pick (owner, 2026-10-27): DS18 DSP4.8BTM**, with the **Helix DSP Mini MK2** as the alternative;
 either one plus a local 2 Ω-stable 4-channel amp. The Stetsom DSPlayer stays as the budget fallback.
-The **Expert X8 AIR** (Brazilian, **4 inputs confirmed by the owner**, same specs as the DS18) is the
-cheaper DS18 equivalent to look for in Uruguay; see [options](audio-options.md#expert-x8-air-expert-electronics--banda-brazil).
 
 Requirement: **4 DSP inputs** (front and rear from the BOSS), so the head unit's
 balance and fader keep working. 2-input processors (Taramps PRO 2.4 BT, Stetsom STX 2436 / STX 2448)
