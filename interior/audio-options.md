@@ -468,6 +468,13 @@ it may be sold in Uruguay for much less than an imported DS18
 [Google Play app](https://play.google.com/store/apps/details?id=br.com.expertelectronics.xair&hl=en),
 **not archived yet**).
 
+**Expert PX-2 R / PX-2 R Connect** (rejected: 2 inputs → 6 outputs; 28-band input EQ, 3 parametric
+bands per output, 6–48 dB/oct, delay; Bluetooth app on the Connect version; 154 × 104 × 46 mm)
+([Masori](https://masori.de/en/products/px-2-r-connect-en), **not archived yet**). Expert also makes
+X4 AIR, X6 AIR and PX8.2 Connect: check input counts before considering them. The X8 AIR is listed as
+4 inputs / 8 outputs on Amazon and eBay; its front panel has only "Clip L" / "Clip R" input LEDs, so
+confirm 4 input jacks on the unit itself.
+
 ### Taramps PRO 2.4 BT (rejected: 2 inputs)
 
 DSP processor, no amp; specs from Taramps' page and manual, 2026-10-27):
