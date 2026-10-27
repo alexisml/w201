@@ -379,6 +379,7 @@ BOSS's 4 V pre-outs, time alignment.
 | **Helix DSP Mini MK2** | Processor | 4 RCA + high-level + optical → 6 out | Yes | Windows (PC-Tool) | ~$400 in UY | Shortlist: best quality, local warranty |
 | **DS18 DSP4.8BTM** | Processor | 4 RCA → 8 out | Yes | Phone app | ~$320 imported | Shortlist: phone tuning |
 | **Stetsom HL400.4 DSPlayer** | Amp + DSP | 4 RCA or high-level | RCA 1 V max: use high-level inputs | Phone app | ~$110 US + import | Shortlist: cheapest, one box, reliability unknown |
+| **Expert X8 AIR** (Brazil) | Processor | 4 RCA → 8 out (some listings say 2: confirm) | Yes (4 V) | Phone app (Expert XAiR) | ~R$ 361 in Brazil (~US$65) | Candidate: same specs as the DS18 |
 | Dayton DSP-408 | Processor | 4 RCA → 8 out | RCA 3.2 V max: use high-level inputs | PC / app | ~$165–200 + import | Possible |
 | Rockford DSR1 | Processor | 4 RCA → 8 out | Yes | App / PC | ~$420 + import | Too expensive |
 | Kicker KEY200.4 | Amp + DSP | 4 | Yes | **Automatic (mic)** | ~$240 + import | Out: 4 Ω minimum (needs 1 Ω resistors) |
@@ -449,6 +450,23 @@ pink-noise and sweep generator; Android 5+ / iOS 12+ app over Bluetooth; **max i
   the phone.
 - **Rejected (owner, 2026-10-27):** the input limit, no spare outputs and unconfirmed specs.
 
+
+### Expert X8 AIR (Expert Electronics / Banda, Brazil)
+
+Researched 2026-10-27 from retailer listings (no maker spec sheet found): 32-bit / 96 kHz; **4 RCA
+inputs** up to **4.00 V RMS**, 100 kΩ (most Brazilian listings; some English listings say 2 inputs and
+2.2 V: confirm with the seller or photos of the jacks); 8 RCA outputs, 3.5 V RMS; delay 0–18.90 ms
+(0–6500 mm) per output; Linkwitz-Riley / Butterworth / Bessel 6–48 dB/oct; 15-band input EQ plus
+output EQ; limiter; 10–15 V, 300 mA. App "Expert XAiR" (Android and iOS); some Google Play reviews say it
+is slow, crashes and the limiter freezes. About R$ 361 in Brazil.
+
+The numbers (4.00 V in, 3.5 V out, 0–18.9 ms / 6500 mm, 300 mA) match the DS18 DSP4.8BTM almost
+exactly, so they are likely the same hardware platform (our inference, not confirmed). Being Brazilian,
+it may be sold in Uruguay for much less than an imported DS18
+([R2 Audio](https://www.r2audio.com/som-automotivo/processadores-dsp/expert-x8-air-processador-dsp-bluetooth-8canais),
+[Big Jeff Audio](https://bigjeffaudio.com/products/expert-electronics-x8-air-bluetooth-app-dsp-2-in-8-out-32bits-96khz),
+[Google Play app](https://play.google.com/store/apps/details?id=br.com.expertelectronics.xair&hl=en),
+**not archived yet**).
 
 ### Taramps PRO 2.4 BT (rejected: 2 inputs)
 

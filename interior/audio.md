@@ -94,6 +94,8 @@ power and time alignment.
 
 **Top pick (owner, 2026-10-27): DS18 DSP4.8BTM**, with the **Helix DSP Mini MK2** as the alternative;
 either one plus a local 2 Ω-stable 4-channel amp. The Stetsom DSPlayer stays as the budget fallback.
+The **Expert X8 AIR** (Brazilian, 4 inputs per most listings, same specs as the DS18) is worth checking
+in Uruguay as a cheaper DS18 equivalent; see [options](audio-options.md#expert-x8-air-expert-electronics--banda-brazil).
 
 Requirement: **4 DSP inputs** (front and rear from the BOSS), so the head unit's
 balance and fader keep working. 2-input processors (Taramps PRO 2.4 BT, Stetsom STX 2436 / STX 2448)
