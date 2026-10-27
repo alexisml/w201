@@ -379,7 +379,7 @@ BOSS's 4 V pre-outs, time alignment.
 | **Helix DSP Mini MK2** | Processor | 4 RCA + high-level + optical → 6 out | Yes | Windows (PC-Tool) | ~$400 in UY | Shortlist: best quality, local warranty |
 | **DS18 DSP4.8BTM** | Processor | 4 RCA → 8 out | Yes | Phone app | ~$320 imported | Shortlist: phone tuning |
 | **Stetsom HL400.4 DSPlayer** | Amp + DSP | 4 RCA or high-level | RCA 1 V max: use high-level inputs | Phone app | ~$110 US + import | Shortlist: cheapest, one box, reliability unknown |
-| **Expert X8 AIR** (Brazil) | Processor | 4 RCA → 8 out (some listings say 2: confirm) | Yes (4 V) | Phone app (Expert XAiR) | ~R$ 361 in Brazil (~US$65) | Candidate: same specs as the DS18 |
+| **Expert X8 AIR** (Brazil) | Processor | 4 RCA → 8 out (confirmed by the owner) | Yes (4 V) | Phone app (Expert XAiR) | ~R$ 361 in Brazil (~US$65) | Candidate: same specs as the DS18 |
 | Dayton DSP-408 | Processor | 4 RCA → 8 out | RCA 3.2 V max: use high-level inputs | PC / app | ~$165–200 + import | Possible |
 | Rockford DSR1 | Processor | 4 RCA → 8 out | Yes | App / PC | ~$420 + import | Too expensive |
 | Kicker KEY200.4 | Amp + DSP | 4 | Yes | **Automatic (mic)** | ~$240 + import | Out: 4 Ω minimum (needs 1 Ω resistors) |
@@ -473,7 +473,7 @@ bands per output, 6–48 dB/oct, delay; Bluetooth app on the Connect version; 15
 ([Masori](https://masori.de/en/products/px-2-r-connect-en), **not archived yet**). Expert also makes
 X4 AIR, X6 AIR and PX8.2 Connect: check input counts before considering them. The X8 AIR is listed as
 4 inputs / 8 outputs on Amazon and eBay; its front panel has only "Clip L" / "Clip R" input LEDs, so
-confirm 4 input jacks on the unit itself.
+confirm 4 input jacks on the unit itself. **Confirmed 4 inputs by the owner, 2026-10-27.**
 
 ### Taramps PRO 2.4 BT (rejected: 2 inputs)
 
