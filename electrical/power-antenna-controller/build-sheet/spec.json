@@ -1,0 +1,692 @@
+{
+ "title": "Power antenna controller: relays only + timer (module build)",
+ "subtitle": "W201 190 E 2.3 · aftermarket 3-wire antenna · untested idea, bench-test first",
+ "slug": "relays-only-timer",
+ "date": "2026-12-03",
+ "board": {
+  "w_mm": 100,
+  "h_mm": 70,
+  "label": "Perfboard"
+ },
+ "parts": [
+  {
+   "ref": "J1",
+   "kind": "terminal",
+   "part": "5 mm PCB screw terminal, 5 positions (3 + 2)",
+   "notes": "Car side",
+   "have": "yes",
+   "footprint": "screw-terminal-5.0:5",
+   "size_mm": [
+    7.5,
+    25
+   ],
+   "at_mm": [
+    2,
+    15
+   ],
+   "schematic": false,
+   "pins": {
+    "P12": {
+     "at": [
+      3.75,
+      2.5
+     ],
+     "label": "Pin 2 · +12 V (via F1)"
+    },
+    "U": {
+     "at": [
+      3.75,
+      7.5
+     ],
+     "label": "Pin 1 · U"
+    },
+    "R": {
+     "at": [
+      3.75,
+      12.5
+     ],
+     "label": "Pin 5 · R"
+    },
+    "A": {
+     "at": [
+      3.75,
+      17.5
+     ],
+     "label": "Pin 4 · A"
+    },
+    "GND": {
+     "at": [
+      3.75,
+      22.5
+     ],
+     "label": "Pin 6 · GND"
+    }
+   }
+  },
+  {
+   "ref": "J2",
+   "kind": "terminal",
+   "part": "5 mm PCB screw terminal, 3 positions",
+   "notes": "Antenna side",
+   "have": "yes",
+   "footprint": "screw-terminal-5.0:3",
+   "size_mm": [
+    7.5,
+    15
+   ],
+   "at_mm": [
+    90.5,
+    22
+   ],
+   "schematic": false,
+   "pins": {
+    "P12": {
+     "at": [
+      3.75,
+      2.5
+     ],
+     "label": "Antenna +12 V"
+    },
+    "TRIG": {
+     "at": [
+      3.75,
+      7.5
+     ],
+     "label": "Antenna trigger"
+    },
+    "GND": {
+     "at": [
+      3.75,
+      12.5
+     ],
+     "label": "Antenna ground"
+    }
+   }
+  },
+  {
+   "ref": "K2",
+   "kind": "relay",
+   "part": "JQC-3FF-S-Z 12VDC changeover relay",
+   "notes": "COM = 30, NO = 87, NC = 87a, coil 85 (+) / 86 (−). Coil ≈ 30 mA",
+   "have": "yes",
+   "footprint": "JQC-3FF",
+   "size_mm": [
+    19,
+    15.5
+   ],
+   "at_mm": [
+    20,
+    8
+   ],
+   "unused_pins": [
+    "87a"
+   ],
+   "pins": {
+    "85": [
+     3,
+     2
+    ],
+    "30": [
+     5,
+     7.75
+    ],
+    "86": [
+     3,
+     13.5
+    ],
+    "87": [
+     16,
+     2
+    ],
+    "87a": [
+     16,
+     13.5
+    ]
+   },
+   "model": {
+    "type": "relay",
+    "coil": [
+     "85",
+     "86"
+    ],
+    "com": "30",
+    "no": "87",
+    "nc": "87a"
+   }
+  },
+  {
+   "ref": "K1",
+   "kind": "relay",
+   "part": "JQC-3FF-S-Z 12VDC changeover relay",
+   "notes": "COM = 30, NO = 87, NC = 87a, coil 85 (+) / 86 (−). Coil ≈ 30 mA",
+   "have": "yes",
+   "footprint": "JQC-3FF",
+   "size_mm": [
+    19,
+    15.5
+   ],
+   "at_mm": [
+    47,
+    8
+   ],
+   "pins": {
+    "85": [
+     3,
+     2
+    ],
+    "30": [
+     5,
+     7.75
+    ],
+    "86": [
+     3,
+     13.5
+    ],
+    "87": [
+     16,
+     2
+    ],
+    "87a": [
+     16,
+     13.5
+    ]
+   },
+   "model": {
+    "type": "relay",
+    "coil": [
+     "85",
+     "86"
+    ],
+    "com": "30",
+    "no": "87",
+    "nc": "87a"
+   }
+  },
+  {
+   "ref": "D5",
+   "kind": "diode",
+   "part": "1N4007 rectifier diode, 1 A",
+   "notes": "Across a relay coil, band on 85 (+)",
+   "have": "check",
+   "footprint": "DO-41",
+   "size_mm": [
+    2.7,
+    5.2
+   ],
+   "at_mm": [
+    15.5,
+    9.5
+   ],
+   "lead_mm": 2,
+   "pins": {
+    "K": [
+     1.35,
+     -1.5
+    ],
+    "A": [
+     1.35,
+     6.7
+    ]
+   },
+   "model": {
+    "type": "diode",
+    "anode": "A",
+    "cathode": "K"
+   }
+  },
+  {
+   "ref": "D4",
+   "kind": "diode",
+   "part": "1N4007 rectifier diode, 1 A",
+   "notes": "Across a relay coil, band on 85 (+)",
+   "have": "check",
+   "footprint": "DO-41",
+   "size_mm": [
+    2.7,
+    5.2
+   ],
+   "at_mm": [
+    42.5,
+    9.5
+   ],
+   "lead_mm": 2,
+   "pins": {
+    "K": [
+     1.35,
+     -1.5
+    ],
+    "A": [
+     1.35,
+     6.7
+    ]
+   },
+   "model": {
+    "type": "diode",
+    "anode": "A",
+    "cathode": "K"
+   }
+  },
+  {
+   "ref": "KT",
+   "kind": "module",
+   "layout_label": "KT timer ≈ 50 × 26 mm",
+   "part": "Ferwooh NE555 delay timer relay module, DC 12 V, 0–10 s",
+   "notes": "Own relay (COM, NO, NC). Pack of 2: one spare. Check delay-on vs one-shot before wiring X",
+   "have": "yes",
+   "size_mm": [
+    50,
+    26
+   ],
+   "at_mm": [
+    18,
+    40
+   ],
+   "unused_pins": [
+    "NO"
+   ],
+   "pins": {
+    "VCC": [
+     3,
+     10
+    ],
+    "GND": [
+     3,
+     16
+    ],
+    "NO": [
+     46,
+     7
+    ],
+    "COM": [
+     46,
+     13
+    ],
+    "NC": [
+     46,
+     19
+    ]
+   },
+   "model": {
+    "type": "timer",
+    "coil": [
+     "VCC",
+     "GND"
+    ],
+    "com": "COM",
+    "no": "NO",
+    "nc": "NC"
+   }
+  },
+  {
+   "ref": "D2",
+   "kind": "diode",
+   "part": "1N5408 rectifier diode, 3 A",
+   "notes": "Carries motor current. Band toward the antenna",
+   "have": "check",
+   "footprint": "DO-201AD",
+   "size_mm": [
+    9.5,
+    5.3
+   ],
+   "at_mm": [
+    74,
+    25
+   ],
+   "lead_mm": 2,
+   "pins": {
+    "A": [
+     -1.5,
+     2.65
+    ],
+    "K": [
+     11,
+     2.65
+    ]
+   },
+   "model": {
+    "type": "diode",
+    "anode": "A",
+    "cathode": "K"
+   }
+  },
+  {
+   "ref": "D3",
+   "kind": "diode",
+   "part": "1N5408 rectifier diode, 3 A",
+   "notes": "Carries motor current. Band toward the antenna",
+   "have": "check",
+   "footprint": "DO-201AD",
+   "size_mm": [
+    9.5,
+    5.3
+   ],
+   "at_mm": [
+    74,
+    35
+   ],
+   "lead_mm": 2,
+   "pins": {
+    "A": [
+     -1.5,
+     2.65
+    ],
+    "K": [
+     11,
+     2.65
+    ]
+   },
+   "model": {
+    "type": "diode",
+    "anode": "A",
+    "cathode": "K"
+   }
+  },
+  {
+   "ref": "D1",
+   "kind": "diode",
+   "part": "1N4007 rectifier diode, 1 A",
+   "notes": "U line to antenna trigger. Band toward the trigger",
+   "have": "check",
+   "footprint": "DO-41",
+   "size_mm": [
+    5.2,
+    2.7
+   ],
+   "at_mm": [
+    78,
+    58
+   ],
+   "lead_mm": 2.5,
+   "pins": {
+    "A": [
+     -2,
+     1.35
+    ],
+    "K": [
+     7.2,
+     1.35
+    ]
+   },
+   "model": {
+    "type": "diode",
+    "anode": "A",
+    "cathode": "K"
+   }
+  },
+  {
+   "ref": "F1",
+   "kind": "fuse",
+   "on_board": false,
+   "part": "Inline blade fuse holder + 5 A blade fuse",
+   "notes": "On the car +12 V wire (pin 2), before the board",
+   "have": "yes",
+   "pins": {
+    "1": null,
+    "2": null
+   },
+   "model": {
+    "type": "fuse",
+    "pins": [
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "ref": "CAR",
+   "kind": "connector",
+   "on_board": false,
+   "bom": false,
+   "schematic": false,
+   "part": "Original 6-pin antenna plug (car side)",
+   "pins": {
+    "1": null,
+    "2": null,
+    "4": null,
+    "5": null,
+    "6": null
+   }
+  }
+ ],
+ "extras": [
+  {
+   "qty": 1,
+   "part": "Perfboard, at least 100 × 70 mm",
+   "notes": "Run +12 V and feed with 1 mm² wire, not solder bridges",
+   "have": "yes"
+  },
+  {
+   "qty": 1,
+   "part": "Waterproof box, IP65, ≈ 120 × 80 × 60 mm",
+   "notes": "Standoffs and strain relief; dry spot in the trunk",
+   "have": "to buy"
+  },
+  {
+   "qty": "—",
+   "part": "Wire and heat-shrink",
+   "notes": "1 mm² (18 AWG) for power; 0.5 mm² for signals",
+   "have": "to buy"
+  }
+ ],
+ "nets": [
+  {
+   "name": "BATT",
+   "source": true,
+   "nodes": [
+    "CAR.2",
+    "F1.1"
+   ]
+  },
+  {
+   "name": "+12V",
+   "color": "#D85A30",
+   "nodes": [
+    "F1.2",
+    "J1.P12",
+    "K2.87",
+    "K1.30"
+   ]
+  },
+  {
+   "name": "U",
+   "nodes": [
+    "CAR.1",
+    "J1.U",
+    "D5.K",
+    "K2.85",
+    "D1.A"
+   ]
+  },
+  {
+   "name": "R",
+   "nodes": [
+    "CAR.5",
+    "J1.R",
+    "KT.VCC"
+   ]
+  },
+  {
+   "name": "A",
+   "nodes": [
+    "CAR.4",
+    "J1.A",
+    "D4.K",
+    "K1.85"
+   ]
+  },
+  {
+   "name": "GND",
+   "ground": true,
+   "nodes": [
+    "CAR.6",
+    "J1.GND",
+    "KT.GND",
+    "D5.A",
+    "K2.86",
+    "D4.A",
+    "K1.86",
+    "J2.GND"
+   ]
+  },
+  {
+   "name": "G",
+   "nodes": [
+    "K1.87",
+    "KT.COM"
+   ]
+  },
+  {
+   "name": "X",
+   "nodes": [
+    "KT.NC",
+    "D2.A",
+    "D3.A"
+   ]
+  },
+  {
+   "name": "ANT12",
+   "nodes": [
+    "K2.30",
+    "K1.87a",
+    "D2.K",
+    "J2.P12"
+   ]
+  },
+  {
+   "name": "TRIG",
+   "nodes": [
+    "D1.K",
+    "D3.K",
+    "J2.TRIG"
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "Radio off, switch OFF or DOWN",
+   "inputs": [],
+   "expect": {
+    "ANT12": 1,
+    "TRIG": 0
+   },
+   "result": "Mast down"
+  },
+  {
+   "name": "Radio on, switch DOWN",
+   "inputs": [
+    "R"
+   ],
+   "force": {
+    "KT": "off"
+   },
+   "expect": {
+    "ANT12": 1,
+    "TRIG": 0
+   },
+   "result": "Mast down"
+  },
+  {
+   "name": "AUTO, first T seconds",
+   "inputs": [
+    "R",
+    "A"
+   ],
+   "force": {
+    "KT": "off"
+   },
+   "expect": {
+    "ANT12": 1,
+    "TRIG": 1
+   },
+   "result": "Up for T"
+  },
+  {
+   "name": "AUTO, after T (delay-on board)",
+   "inputs": [
+    "R",
+    "A"
+   ],
+   "force": {
+    "KT": "on"
+   },
+   "expect": {
+    "ANT12": 0,
+    "TRIG": 0
+   },
+   "result": "Holds"
+  },
+  {
+   "name": "UP or MAX",
+   "inputs": [
+    "R",
+    "A",
+    "U"
+   ],
+   "force": {
+    "KT": "on"
+   },
+   "expect": {
+    "ANT12": 1,
+    "TRIG": 1
+   },
+   "result": "Up"
+  }
+ ],
+ "layout_notes": [
+  "K1, K2: JQC-3FF, 19 × 15.5 mm. Pin spots approximate: check your relay's marks.",
+  "Timer board size and terminal order vary: measure yours. X on NC assumes a delay-on board.",
+  "D2, D3: 1N5408. D1, D4, D5: 1N4007. Light band = cathode. Dot = join; wires run insulated.",
+  "F1 sits on the car's +12 V wire, off the board."
+ ],
+ "tables": [
+  {
+   "title": "Car plug (original 6-pin antenna plug)",
+   "columns": [
+    "Pin",
+    "Colour",
+    "Signal",
+    "Goes to"
+   ],
+   "rows": [
+    [
+     "2",
+     "red",
+     "+12 V permanent",
+     "F1 → K1 30, K2 87"
+    ],
+    [
+     "4",
+     "blue/green",
+     "A: switch AUTO, UP, MAX",
+     "K1 coil 85 (+)"
+    ],
+    [
+     "1",
+     "blue/yellow",
+     "U: switch UP, MAX",
+     "K2 coil 85 (+), D1 → trigger"
+    ],
+    [
+     "5",
+     "blue/white",
+     "R: radio on",
+     "Timer VCC (+)"
+    ],
+    [
+     "6",
+     "brown",
+     "Ground",
+     "Coils 86, timer GND, antenna ground"
+    ]
+   ],
+   "note": "Colours from the original W201 wiring: check them on the car with a multimeter."
+  }
+ ],
+ "checklist": [
+  "Antenna: on a 12 V bench supply, cut +12 V mid-travel. The mast must stop and carry on when power returns. Time the full travel (T ≈ half of it for half height).",
+  "Timer: power it with 12 V. Clicks only after T = delay-on: X on NC. Clicks at once and again after T = one-shot: X on NO.",
+  "Radio output: with the radio on, load the antenna output with one then two relay coils. They must click firmly and the voltage stay near battery voltage.",
+  "Relays: confirm the pin names printed on the relay and that the pins fit the 2.54 mm grid."
+ ],
+ "footnote": "Untested idea. Full notes: electrical/power-antenna-controller/relays-only.md in the W201 logbook."
+}
