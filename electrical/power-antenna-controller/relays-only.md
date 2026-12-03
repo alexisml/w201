@@ -128,6 +128,22 @@ actually used cost about $15–25 with the suggested relays. No relay sockets ar
 JQC-3FF relays solder straight onto the perfboard. (Only the mini ISO alternative needs PCB sockets,
 about €5 each, for example Durakool DZ85AB-5-PCB.)
 
+### Parts owned
+
+Recorded 2026-12-03, for the **module build with the timer**.
+
+| Part | Fits | Still to check |
+|---|---|---|
+| Relays: **JQC-3FF-S-Z 12VDC** (K1, K2) | Yes: the suggested relay, 5-pin changeover (`Z`), 12 V coil | — |
+| Timer: **Ferwooh NE555 delay timer relay module, DC 12 V, 0–10 s** (pack of 2, one spare) | Yes: preferred 0–10 s range; has COM, NO and NC | Which kind it is (one-shot → NO, or delay-on → NC): bench check in [timer choices](#timer-choices-adjusted-with-a-screw) |
+
+| Diodes | Yes, if the types match | Need 2 × 3 A (1N5408 or similar) for D2 and D3, which carry motor current, plus 3 × 1N4007 (D1 and one across each coil) |
+| Inline blade fuse holder | Yes | Fit a 5 A fuse |
+| Perfboards (assorted) | Yes | One about 10 × 7 cm or bigger; copper is thin, so run power with 1 mm² wire |
+| Screw terminals (assorted) | Yes | 8 positions in all (5 car side, 3 antenna side), rated for a few amps |
+
+Not yet confirmed: waterproof box, wire.
+
 ### Building it on perfboard
 
 **Module build** (suggested):
