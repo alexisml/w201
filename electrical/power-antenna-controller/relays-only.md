@@ -136,7 +136,6 @@ Recorded 2026-12-03, for the **module build with the timer**.
 |---|---|---|
 | Relays: **JQC-3FF-S-Z 12VDC** (K1, K2) | Yes: the suggested relay, 5-pin changeover (`Z`), 12 V coil | — |
 | Timer: **Ferwooh NE555 delay timer relay module, DC 12 V, 0–10 s** (pack of 2, one spare) | Yes: preferred 0–10 s range; has COM, NO and NC | Which kind it is (one-shot → NO, or delay-on → NC): bench check in [timer choices](#timer-choices-adjusted-with-a-screw) |
-
 | Diodes | Yes, if the types match | Need 2 × 3 A (1N5408 or similar) for D2 and D3, which carry motor current, plus 3 × 1N4007 (D1 and one across each coil) |
 | Inline blade fuse holder | Yes | Fit a 5 A fuse |
 | Perfboards (assorted) | Yes | One about 10 × 7 cm or bigger; copper is thin, so run power with 1 mm² wire |
