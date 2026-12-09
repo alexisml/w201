@@ -12,7 +12,7 @@
   {
    "ref": "J1",
    "kind": "terminal",
-   "part": "5 mm PCB screw terminal, 5 positions (3 + 2)",
+   "part": "5 mm screw terminal, 5 positions (3 + 2)",
    "notes": "Car side",
    "have": "yes",
    "footprint": "screw-terminal-5.0:5",
@@ -107,7 +107,7 @@
    "ref": "K2",
    "kind": "relay",
    "part": "JQC-3FF-S-Z 12VDC changeover relay",
-   "notes": "COM = 30, NO = 87, NC = 87a, coil 85 (+) / 86 (−). Coil ≈ 30 mA",
+   "notes": "COM 30, NO 87, NC 87a, coil 85 (+) / 86 (−), ≈ 30 mA",
    "have": "yes",
    "footprint": "JQC-3FF",
    "size_mm": [
@@ -168,7 +168,7 @@
    "ref": "K1",
    "kind": "relay",
    "part": "JQC-3FF-S-Z 12VDC changeover relay",
-   "notes": "COM = 30, NO = 87, NC = 87a, coil 85 (+) / 86 (−). Coil ≈ 30 mA",
+   "notes": "COM 30, NO 87, NC 87a, coil 85 (+) / 86 (−), ≈ 30 mA",
    "have": "yes",
    "footprint": "JQC-3FF",
    "size_mm": [
@@ -305,7 +305,7 @@
    "kind": "module",
    "layout_label": "KT timer ≈ 50 × 26 mm",
    "part": "Ferwooh NE555 delay timer relay module, DC 12 V, 0–10 s",
-   "notes": "Own relay (COM, NO, NC). Pack of 2: one spare. Check delay-on vs one-shot before wiring X",
+   "notes": "Pack of 2 (one spare). Check delay-on vs one-shot first",
    "have": "yes",
    "size_mm": [
     50,
@@ -363,6 +363,87 @@
      "T": "$T",
      "MODE": "$MODE"
     }
+   }
+  },
+  {
+   "ref": "RT",
+   "kind": "other",
+   "part": "22 Ω resistor, 2 W",
+   "ohms": 22,
+   "notes": "Feeds timer VCC; limits spike current into TV1",
+   "have": "to buy",
+   "size_mm": [
+    15.5,
+    5
+   ],
+   "at_mm": [
+    2.5,
+    64.5
+   ],
+   "lead_mm": 2.5,
+   "pins": {
+    "1": [
+     -2,
+     2.5
+    ],
+    "2": [
+     17.5,
+     2.5
+    ]
+   },
+   "spice": {
+    "model": "R",
+    "value": 22,
+    "pins": [
+     "1",
+     "2"
+    ]
+   },
+   "model": {
+    "type": "wire",
+    "pins": [
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "ref": "TV1",
+   "kind": "diode",
+   "part": "1.5KE16A TVS diode, unidirectional",
+   "notes": "Across timer VCC and GND, band to VCC",
+   "have": "to buy",
+   "footprint": "DO-201",
+   "size_mm": [
+    5.3,
+    9.5
+   ],
+   "at_mm": [
+    6,
+    47
+   ],
+   "lead_mm": 2.5,
+   "pins": {
+    "K": [
+     2.65,
+     -2
+    ],
+    "A": [
+     2.65,
+     11.5
+    ]
+   },
+   "model": {
+    "type": "diode",
+    "anode": "A",
+    "cathode": "K"
+   },
+   "spice": {
+    "model": "D1N5KE16A",
+    "pins": [
+     "A",
+     "K"
+    ]
    }
   },
   {
@@ -579,6 +660,14 @@
    "nodes": [
     "CAR.5",
     "J1.R",
+    "RT.1"
+   ]
+  },
+  {
+   "name": "VT",
+   "nodes": [
+    "RT.2",
+    "TV1.K",
     "KT.VCC"
    ]
   },
@@ -602,7 +691,8 @@
     "K2.86",
     "D4.A",
     "K1.86",
-    "J2.GND"
+    "J2.GND",
+    "TV1.A"
    ]
   },
   {
@@ -713,7 +803,7 @@
   "K1, K2: JQC-3FF, 19 × 15.5 mm. Pin spots approximate: check your relay's marks.",
   "Timer board size and terminal order vary: measure yours. X on NC assumes a delay-on board.",
   "D2, D3: 1N5408. D1, D4, D5: 1N4007. Light band = cathode. Dot = join; wires run insulated.",
-  "F1 sits on the car's +12 V wire, off the board."
+  "F1 sits on the car's +12 V wire, off the board. RT and TV1 protect the timer from supply spikes."
  ],
  "tables": [
   {
@@ -763,7 +853,8 @@
   "Antenna: on a 12 V bench supply, cut +12 V mid-travel. The mast must stop and carry on when power returns. Time the full travel (T ≈ half of it for half height).",
   "Timer: power it with 12 V. Clicks only after T = delay-on: X on NC. Clicks at once and again after T = one-shot: X on NO.",
   "Radio output: with the radio on, load the antenna output with one then two relay coils. They must click firmly and the voltage stay near battery voltage.",
-  "Relays: confirm the pin names printed on the relay and that the pins fit the 2.54 mm grid."
+  "Relays: confirm the pin names printed on the relay and that the pins fit the 2.54 mm grid.",
+  "Protection: fit TV1 with its band to timer VCC; with the board on 14.4 V, timer VCC should read about 13.4 V and TV1 stay cold."
  ],
  "footnote": "Untested idea. Full notes: electrical/power-antenna-controller/relays-only.md in the W201 logbook.",
  "spice": {
@@ -842,6 +933,16 @@
     "what": "Radio switches off while cranking",
     "value": "assumed for the cranking case",
     "measured": false
+   },
+   {
+    "what": "Load dump size",
+    "value": "35 V for 0.3 s (ISO 16750-2 clamped); old alternators can go higher",
+    "measured": false
+   },
+   {
+    "what": "TV1 survives ~15 W for 0.3 s",
+    "value": "beyond the datasheet curve (ends at 10 ms)",
+    "measured": false
    }
   ],
   "scenarios": [
@@ -889,6 +990,14 @@
       "to": 10,
       "max": 5,
       "why": "5 A fuse"
+     },
+     {
+      "type": "min",
+      "probe": "VT",
+      "from": 0.6,
+      "to": 9.5,
+      "min": 9.5,
+      "why": "timer relay needs 9 V to pull in; RT drops ~1 V"
      }
     ]
    },
@@ -1079,9 +1188,10 @@
    },
    {
     "name": "Load-dump spike during AUTO hold",
-    "duration": 8,
-    "severity": "warning",
+    "duration": 12,
     "corners": [
+     12.0,
+     12.5,
      14.4
     ],
     "supply": [
@@ -1118,11 +1228,18 @@
     "checks": [
      {
       "type": "max",
-      "probe": "R",
+      "probe": "VT",
       "from": 5.9,
       "to": 8,
-      "max": 16,
-      "why": "NE555 absolute maximum supply 16 V"
+      "max": 18,
+      "why": "spike clamped below the NE555's 18 V absolute maximum; timer keeps running"
+     },
+     {
+      "type": "between",
+      "probe": "mast",
+      "t": 11.5,
+      "min": 0.35,
+      "max": 0.65
      }
     ]
    }

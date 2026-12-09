@@ -261,7 +261,8 @@ Added connections:
 
 | From | To |
 |---|---|
-| Car pin 5 (R) | Timer module VCC; timer GND to ground |
+| Car pin 5 (R) | 22 Ω 2 W resistor RT, then timer module VCC; timer GND to ground |
+| Timer module VCC | 1.5KE16A TVS diode TV1 to ground, band to VCC (spike protection, see below) |
 | K1 pin 87 (node G: +12 V only while A is on) | Timer module COM |
 | Timer module NO (one-shot board) or NC (delay-on board) | Node X |
 | Node X | D2 anode (cathode → antenna +12 V) **and** D3 anode (cathode → antenna trigger) |
@@ -470,6 +471,24 @@ The script is [relays-only-sim.py](relays-only-sim.py) (Python 3, no extra libra
 python3 relays-only-sim.py
 ```
 
+### Electrical simulation (ngspice)
+
+The build sheet ([2026-12-03-relays-only-timer-build-sheet.pdf](2026-12-03-relays-only-timer-build-sheet.pdf), page 4)
+also runs the circuit in ngspice: diode drops, relay pull-in and release levels and delays, the timer
+module and a model of the antenna, at 12.0, 12.5 and 14.4 V. All the antenna figures (travel time,
+current, speed against voltage) are guesses until measured. Findings:
+
+- **Load dump** (a ~35 V spike when a heavy load drops off the alternator, ISO 16750-2) reached the
+  timer supply in full. The NE555 is rated 18 V absolute maximum (TI datasheet SLFS022K). Fix added:
+  RT (22 Ω 2 W) in the R line and TV1 (1.5KE16A TVS, breakdown 15.2–16.8 V, Vishay 88301) across the
+  timer supply. Simulated peak: 17.1 V, and the timer keeps running. RT drops about 1 V in normal use
+  (the timer still sees 11 V at 12 V battery). Not verified: whether TV1 survives a 0.3 s pulse (its
+  datasheet curve stops at 10 ms; the estimate is about 15 W).
+- **Cranking:** if the radio switches off while the engine cranks, the timer restarts afterwards and
+  the mast ends 83–100 % up instead of at half. Open question below.
+- **Half height depends on battery voltage:** 0.42 of the travel at 12 V, 0.54 at 14.4 V (engine running).
+- **UP back to AUTO:** the mast steps down about 0.3 % because K2 releases ~14 ms after the trigger drops. Harmless.
+
 ## Compared with the microcontroller ideas
 
 | | Relays only | Relays + timer | Arduino / ESP32 |
@@ -491,6 +510,10 @@ python3 relays-only-sim.py
       JQC-3FF relays (about 30 mA each) load it much less than mini ISO relays (about 150 mA).
 - [ ] Bench test step 4 in the README: does the antenna stop when its +12 V is cut mid-travel? This
       idea depends on it as much as the others.
+
+- [ ] Does the radio's antenna output (pin 5, R) switch off while the engine cranks? Test: radio on,
+      meter or test lamp on pin 5, crank the engine. If it drops, the timer restarts after cranking and
+      the mast goes higher than set (see the ngspice findings).
 
 ## References
 
