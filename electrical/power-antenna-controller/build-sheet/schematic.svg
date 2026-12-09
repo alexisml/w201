@@ -68,17 +68,17 @@
 <text class="ts" x="34" y="293">Pin 5 · R (radio on)</text>
 <path d="M44 300 L190 300" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="5 3"/>
 <rect x="190" y="293" width="36" height="14" rx="2" fill="none" stroke="#BA7517" stroke-width="1.5"/>
-<text class="ts" x="208" y="287" text-anchor="middle">RT 22 Ω 2 W</text>
+<text class="ts" x="208" y="287" text-anchor="middle">RT 47 Ω 2 W</text>
 <path d="M226 300 L300 300 L300 360" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="5 3"/>
 <circle cx="260" cy="300" r="3" fill="#BA7517"/>
 <line x1="260" y1="300" x2="260" y2="314" stroke="#BA7517" stroke-width="1.5"/>
-<line x1="253" y1="314" x2="267" y2="314" stroke="#BA7517" stroke-width="1.5"/>
+<path d="M250 310 L253 314 L267 314 L270 318" fill="none" stroke="#BA7517" stroke-width="1.5"/>
 <polygon points="253,328 267,328 260,314" fill="none" stroke="#BA7517" stroke-width="1.5"/>
 <line x1="260" y1="328" x2="260" y2="340" stroke="#BA7517" stroke-width="1.5"/>
 <line x1="252" y1="340" x2="268" y2="340" stroke="var(--t)" stroke-width="1.5"/>
 <line x1="255" y1="344" x2="265" y2="344" stroke="var(--t)" stroke-width="1.5"/>
 <line x1="258" y1="348" x2="262" y2="348" stroke="var(--t)" stroke-width="1.5"/>
-<text class="ts" x="250" y="348" text-anchor="end">TV1 1.5KE16A</text>
+<text class="ts" x="250" y="348" text-anchor="end">Z1 BZX85C12</text>
 <circle cx="40" cy="330" r="4" fill="none" stroke="var(--t)" stroke-width="1"/>
 <text class="ts" x="34" y="323">Pin 4 · A (AUTO, UP, MAX)</text>
 <path d="M44 330 L110 330 L110 345" fill="none" stroke="#7F77DD" stroke-width="1.5"/>

@@ -368,9 +368,9 @@
   {
    "ref": "RT",
    "kind": "other",
-   "part": "22 Ω resistor, 2 W",
-   "ohms": 22,
-   "notes": "Feeds timer VCC; limits spike current into TV1",
+   "part": "47 Ω resistor, 2 W",
+   "ohms": 47,
+   "notes": "Feeds timer VCC; limits spike current into Z1",
    "have": "to buy",
    "size_mm": [
     15.5,
@@ -393,7 +393,7 @@
    },
    "spice": {
     "model": "R",
-    "value": 22,
+    "value": 47,
     "pins": [
      "1",
      "2"
@@ -408,29 +408,29 @@
    }
   },
   {
-   "ref": "TV1",
+   "ref": "Z1",
    "kind": "diode",
-   "part": "1.5KE16A TVS diode, unidirectional",
+   "part": "BZX85C12 Zener diode, 12 V 1.3 W",
    "notes": "Across timer VCC and GND, band to VCC",
    "have": "to buy",
-   "footprint": "DO-201",
+   "footprint": "DO-41",
    "size_mm": [
-    5.3,
-    9.5
+    2.7,
+    5.2
    ],
    "at_mm": [
     6,
     47
    ],
-   "lead_mm": 2.5,
+   "lead_mm": 2,
    "pins": {
     "K": [
-     2.65,
-     -2
+     1.35,
+     -1.5
     ],
     "A": [
-     2.65,
-     11.5
+     1.35,
+     6.7
     ]
    },
    "model": {
@@ -439,7 +439,7 @@
     "cathode": "K"
    },
    "spice": {
-    "model": "D1N5KE16A",
+    "model": "DBZX85C12_HI",
     "pins": [
      "A",
      "K"
@@ -667,7 +667,7 @@
    "name": "VT",
    "nodes": [
     "RT.2",
-    "TV1.K",
+    "Z1.K",
     "KT.VCC"
    ]
   },
@@ -692,7 +692,7 @@
     "D4.A",
     "K1.86",
     "J2.GND",
-    "TV1.A"
+    "Z1.A"
    ]
   },
   {
@@ -803,7 +803,7 @@
   "K1, K2: JQC-3FF, 19 × 15.5 mm. Pin spots approximate: check your relay's marks.",
   "Timer board size and terminal order vary: measure yours. X on NC assumes a delay-on board.",
   "D2, D3: 1N5408. D1, D4, D5: 1N4007. Light band = cathode. Dot = join; wires run insulated.",
-  "F1 sits on the car's +12 V wire, off the board. RT and TV1 protect the timer from supply spikes."
+  "F1 sits on the car's +12 V wire, off the board. RT and Z1 protect the timer from supply spikes."
  ],
  "tables": [
   {
@@ -854,7 +854,7 @@
   "Timer: power it with 12 V. Clicks only after T = delay-on: X on NC. Clicks at once and again after T = one-shot: X on NO.",
   "Radio output: with the radio on, load the antenna output with one then two relay coils. They must click firmly and the voltage stay near battery voltage.",
   "Relays: confirm the pin names printed on the relay and that the pins fit the 2.54 mm grid.",
-  "Protection: fit TV1 with its band to timer VCC; with the board on 14.4 V, timer VCC should read about 13.4 V and TV1 stay cold."
+  "Protection: fit Z1 with its band to timer VCC; with the board on 14.4 V, timer VCC should read 11.4–12.7 V and Z1 get at most warm."
  ],
  "footnote": "Untested idea. Full notes: electrical/power-antenna-controller/relays-only.md in the W201 logbook.",
  "spice": {
@@ -940,8 +940,8 @@
     "measured": false
    },
    {
-    "what": "TV1 survives ~15 W for 0.3 s",
-    "value": "beyond the datasheet curve (ends at 10 ms)",
+    "what": "Z1 survives ~5 W for 0.3 s",
+    "value": "no surge rating in the datasheet (1.3 W continuous); fails short if not",
     "measured": false
    }
   ],

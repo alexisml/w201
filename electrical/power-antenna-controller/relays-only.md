@@ -260,8 +260,8 @@ Added connections:
 
 | From | To |
 |---|---|
-| Car pin 5 (R) | 22 Ω 2 W resistor RT, then timer module VCC; timer GND to ground |
-| Timer module VCC | 1.5KE16A TVS diode TV1 to ground, band to VCC (spike protection, see below) |
+| Car pin 5 (R) | 47 Ω 2 W resistor RT, then timer module VCC; timer GND to ground |
+| Timer module VCC | BZX85C12 Zener diode Z1 to ground, band to VCC (spike protection, see below) |
 | K1 pin 87 (node G: +12 V only while A is on) | Timer module COM |
 | Timer module NO (one-shot board) or NC (delay-on board) | Node X |
 | Node X | D2 anode (cathode → antenna +12 V) **and** D3 anode (cathode → antenna trigger) |
@@ -478,11 +478,19 @@ module and a model of the antenna, at 12.0, 12.5 and 14.4 V. All the antenna fig
 current, speed against voltage) are guesses until measured. Findings:
 
 - **Load dump** (a ~35 V spike when a heavy load drops off the alternator, ISO 16750-2) reached the
-  timer supply in full. The NE555 is rated 18 V absolute maximum (TI datasheet SLFS022K). Fix added:
-  RT (22 Ω 2 W) in the R line and TV1 (1.5KE16A TVS, breakdown 15.2–16.8 V, Vishay 88301) across the
-  timer supply. Simulated peak: 17.1 V, and the timer keeps running. RT drops about 1 V in normal use
-  (the timer still sees 11 V at 12 V battery). Not verified: whether TV1 survives a 0.3 s pulse (its
-  datasheet curve stops at 10 ms; the estimate is about 15 W).
+  timer supply in full. The NE555 is rated 18 V absolute maximum (TI datasheet SLFS022K). Fix: RT
+  (47 Ω 2 W) in the R line and Z1 (BZX85C12 Zener, 11.4–12.7 V, Vishay 85607) across the timer supply.
+  Both are sold in Uruguay at electronica.uy (47 Ω is in its 2 W resistor kit), checked 2026-12-09.
+  Simulated peak with the worst-case Zener: 15.8 V, and the timer keeps running. The timer sees
+  10.2 V at 12 V battery and 11.4–12.7 V with the engine running; its relay needs about 9 V.
+  - A TVS diode (1.5KE16A, Vishay 88301) with 22 Ω clamps better (17.1 V peak, 11 V at 12 V battery)
+    and is built for pulses, but the store had none. A 15 V Zener (BZX85C15) fails the worst case:
+    19.4 V with 47 Ω, 20.7 V with 33 Ω.
+  - Not verified: whether Z1 survives the spike. It carries about 0.33 A, roughly 5 W for 0.3 s; the
+    datasheet gives only 1.3 W continuous and no surge rating. A failed Zener usually shorts: the timer
+    then stops and the radio output feeds about 0.25 A into it through RT. RT takes about 8 W for
+    0.3 s, likely within a 2 W resistor's short overload, also not verified.
+  - With the engine running Z1 conducts a little all the time (worst case about 50 mA, 0.6 W).
 - **Cranking:** if the radio switches off while the engine cranks, the timer restarts afterwards and
   the mast ends 83–100 % up instead of at half. Open question below.
 - **Half height depends on battery voltage:** 0.42 of the travel at 12 V, 0.54 at 14.4 V (engine running).
