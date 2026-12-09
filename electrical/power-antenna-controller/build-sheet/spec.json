@@ -373,22 +373,22 @@
    "notes": "Feeds timer VCC; limits spike current into Z1",
    "have": "to buy",
    "size_mm": [
-    15.5,
-    5
+    5,
+    15.5
    ],
    "at_mm": [
     2.5,
-    64.5
+    46
    ],
    "lead_mm": 2.5,
    "pins": {
     "1": [
-     -2,
-     2.5
+     2.5,
+     -2
     ],
     "2": [
-     17.5,
-     2.5
+     2.5,
+     17.5
     ]
    },
    "spice": {
@@ -419,8 +419,8 @@
     5.2
    ],
    "at_mm": [
-    6,
-    47
+    11,
+    50
    ],
    "lead_mm": 2,
    "pins": {
