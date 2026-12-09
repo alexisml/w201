@@ -136,12 +136,12 @@ Recorded 2026-12-03, for the **module build with the timer**.
 |---|---|---|
 | Relays: **JQC-3FF-S-Z 12VDC** (K1, K2) | Yes: the suggested relay, 5-pin changeover (`Z`), 12 V coil | — |
 | Timer: **Ferwooh NE555 delay timer relay module, DC 12 V, 0–10 s** (pack of 2, one spare) | Yes: preferred 0–10 s range; has COM, NO and NC | Which kind it is (one-shot → NO, or delay-on → NC): bench check in [timer choices](#timer-choices-adjusted-with-a-screw) |
-| Diodes | Yes, if the types match | Need 2 × 3 A (1N5408 or similar) for D2 and D3, which carry motor current, plus 3 × 1N4007 (D1 and one across each coil) |
+| Diode assortment (confirmed 2026-12-09): 1N4007 ×30, 1N5408 ×10, plus 1N4001/4004, 1N5404/5406, RL207, 1N4148, FR107/207, UF4007, 1N5817/5819/5822, BZX55C5V1, BZX55C12 | Yes: 1N5408 for D2, D3 (motor current); 1N4007 for D1, D4, D5 | — The kit's BZX55C12 (0.5 W, DO-35) is too small for Z1: it can see ~0.6 W with the engine running and ~5 W in a load dump; buy the BZX85C12 (1.3 W) |
 | Inline blade fuse holder | Yes | Fit a 5 A fuse |
 | Perfboards (assorted) | Yes | One about 10 × 7 cm or bigger; copper is thin, so run power with 1 mm² wire |
 | Screw terminals (assorted) | Yes | 8 positions in all (5 car side, 3 antenna side), rated for a few amps |
 
-Not yet confirmed: waterproof box, wire.
+Still to buy: RT (47 Ω 2 W) and Z1 (BZX85C12), see [electrical simulation](#electrical-simulation-ngspice). Not yet confirmed: waterproof box, wire.
 
 ### Building it on perfboard
 

@@ -227,7 +227,7 @@
    "kind": "diode",
    "part": "1N4007 rectifier diode, 1 A",
    "notes": "Across a relay coil, band on 85 (+)",
-   "have": "check",
+   "have": "yes",
    "footprint": "DO-41",
    "size_mm": [
     2.7,
@@ -266,7 +266,7 @@
    "kind": "diode",
    "part": "1N4007 rectifier diode, 1 A",
    "notes": "Across a relay coil, band on 85 (+)",
-   "have": "check",
+   "have": "yes",
    "footprint": "DO-41",
    "size_mm": [
     2.7,
@@ -451,7 +451,7 @@
    "kind": "diode",
    "part": "1N5408 rectifier diode, 3 A",
    "notes": "Carries motor current. Band toward the antenna",
-   "have": "check",
+   "have": "yes",
    "footprint": "DO-201AD",
    "size_mm": [
     9.5,
@@ -490,7 +490,7 @@
    "kind": "diode",
    "part": "1N5408 rectifier diode, 3 A",
    "notes": "Carries motor current. Band toward the antenna",
-   "have": "check",
+   "have": "yes",
    "footprint": "DO-201AD",
    "size_mm": [
     9.5,
@@ -529,7 +529,7 @@
    "kind": "diode",
    "part": "1N4007 rectifier diode, 1 A",
    "notes": "U line to antenna trigger. Band toward the trigger",
-   "have": "check",
+   "have": "yes",
    "footprint": "DO-41",
    "size_mm": [
     5.2,
