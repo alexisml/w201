@@ -7,8 +7,10 @@ systems. See README.md for the layout and conventions.
 
 ## Private data
 
-The VIN and engine number are kept only in `.env`, which is git-ignored. Never write them into any
-tracked file. Facts derived from them (model year, market, and so on) may be recorded.
+The VIN, engine number and the car's other serial numbers are kept only in `.env`, which is
+git-ignored here. Never write them into any tracked file in this repo. The one backup is the `.env`
+in `w201-private`, pushed to Forgejo only: never push it to GitHub, leave it out of anything shared
+on request, and update it when this `.env` changes. Facts derived from them (model year, market, and so on) may be recorded.
 
 ## Saving links
 
